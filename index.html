@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KanbanBoard | Quadro de tarefas</title>
+  <meta name="description" content="Quadro kanban com colunas editáveis, cartões arrastáveis no mouse e no toque, etiquetas, prazos, checklist e filtros.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1 class="marca"><span class="logo">▦</span> Kanban</h1>
+    <input type="search" id="busca" placeholder="Buscar cartões…" aria-label="Buscar cartões">
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar por etiqueta"></div>
+    <button class="btn ghost" id="add-coluna">+ Coluna</button>
+  </header>
+
+  <main class="quadro" id="quadro" aria-label="Quadro"></main>
+
+  <dialog class="dlg" id="dlg-cartao" aria-labelledby="dlg-titulo">
+    <form method="dialog" id="form-cartao">
+      <header class="dlg-topo"><h2 id="dlg-titulo">Cartão</h2><button class="x" value="cancelar" formnovalidate aria-label="Fechar">✕</button></header>
+      <label class="campo">Título<input id="c-titulo" required maxlength="120"></label>
+      <label class="campo">Descrição<textarea id="c-desc" rows="3" maxlength="1000"></textarea></label>
+      <div class="duas">
+        <label class="campo">Coluna<select id="c-coluna"></select></label>
+        <label class="campo">Prazo<input type="date" id="c-prazo"></label>
+      </div>
+      <fieldset class="campo"><legend>Prioridade</legend>
+        <div class="prioridades">
+          <label><input type="radio" name="prio" value="0" checked><span>Nenhuma</span></label>
+          <label><input type="radio" name="prio" value="1"><span class="p1">Baixa</span></label>
+          <label><input type="radio" name="prio" value="2"><span class="p2">Média</span></label>
+          <label><input type="radio" name="prio" value="3"><span class="p3">Alta</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="campo"><legend>Etiquetas</legend><div class="etiquetas-esc" id="c-etiquetas"></div></fieldset>
+      <fieldset class="campo"><legend>Checklist <span id="c-check-prog"></span></legend>
+        <ul class="checklist" id="c-checklist"></ul>
+        <div class="add-item"><input id="c-novo-item" placeholder="Novo item…" aria-label="Novo item da checklist"><button type="button" class="btn ghost peq" id="c-add-item">Adicionar</button></div>
+      </fieldset>
+      <footer class="dlg-acoes">
+        <button type="button" class="btn perigo" id="c-excluir">Excluir</button>
+        <span class="esp"></span>
+        <button class="btn ghost" value="cancelar" formnovalidate>Cancelar</button>
+        <button class="btn" value="salvar">Salvar</button>
+      </footer>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
